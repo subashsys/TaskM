@@ -1,0 +1,19 @@
+import { z } from "zod";
+import { LIMITS } from "@/lib/constants";
+
+export const signUpSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(80),
+  email: z.string().trim().toLowerCase().email("Enter valid email"),
+  password: z
+    .string()
+    .min(LIMITS.passwordMin, `At least ${LIMITS.passwordMin} characters`)
+    .max(LIMITS.passwordMax),
+});
+
+export const signInSchema = z.object({
+  email: z.string().trim().toLowerCase().email(),
+  password: z.string().min(1, "Password is required"),
+});
+
+export type SignUpInput = z.infer<typeof signUpSchema>;
+export type SignInInput = z.infer<typeof signInSchema>;
