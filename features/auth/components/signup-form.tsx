@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 
-export function SignUpForm() {
+export function SignUpForm({next}:{next:string}) {
   const router = useRouter();
   const [serverError, setServerError] = useState("");
 

@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 
-export function LoginForm() {
+export function LoginForm({next}:{next:string}) {
   const router = useRouter();
   const [serverError, setServerError] = useState("");
 
@@ -29,7 +29,7 @@ export function LoginForm() {
       setServerError("Invalid email or password");
       return;
     }
-    router.push("/dashboard");
+    router.push(next);
     router.refresh();
   }
 
@@ -72,7 +72,7 @@ export function LoginForm() {
             </Button>
 
             <p className="text-sm">
-              No account? <Link href="/signup" className="underline">Sign up</Link>
+              No account? <Link href={`/signup?next=${encodeURIComponent(next)}`} className="underline">Sign up</Link>
             </p>
           </FieldGroup>
         </form>
