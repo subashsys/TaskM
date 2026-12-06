@@ -9,3 +9,8 @@ export const LIMITS = {
   passwordMin: 6,
   passwordMax: 100,
 } as const;
+
+export const RESERVED_SLUGS = [
+  "login", "signup", "dashboard", "onboarding",
+  "api", "admin", "settings", "accept-invitation",
+] as const;

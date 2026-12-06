@@ -29,7 +29,7 @@ export function LoginForm() {
       setServerError("Invalid email or password");
       return;
     }
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   }
 

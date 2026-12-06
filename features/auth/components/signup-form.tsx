@@ -28,7 +28,7 @@ export function SignUpForm() {
       setServerError(error.message ?? "Could not sign up");
       return;
     }
-    router.push("/");
+    router.push("/dashboard");
   }
 
   return (
