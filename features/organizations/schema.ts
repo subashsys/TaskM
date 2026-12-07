@@ -1,4 +1,3 @@
-// features/organizations/schema.ts
 import { z } from "zod";
 import { LIMITS, RESERVED_SLUGS } from "@/lib/constants";
 
