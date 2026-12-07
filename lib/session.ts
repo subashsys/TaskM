@@ -1,5 +1,7 @@
 import { headers } from "next/headers";
 import { auth } from "./auth";
+import { can, type PermissionRequest } from "./permission";
+
 
 export async function getSession() {
   return auth.api.getSession({ headers: await headers() });
@@ -43,4 +45,19 @@ export async function getUserInvitations() {
     }
     throw e; // any other error is a real problem, so don't hide it
   }
+}
+
+export async function getAuthorizedContext(
+  orgSlug: string,
+  request: PermissionRequest
+) {
+  const ctx = await getOrgMembership(orgSlug);
+  if (!ctx || !can(ctx.role, request)) return null;
+
+  return {
+    userId: ctx.session.user.id,
+    userName: ctx.session.user.name,
+    organizationId: ctx.org.id,
+    role: ctx.role,
+  };
 }

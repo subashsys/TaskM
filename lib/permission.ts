@@ -27,3 +27,21 @@ export const owner = ac.newRole({
   ...ownerAc.statements,
   comment: ["create", "read", "delete"],
 });
+
+const roleMap = { owner, admin, member };
+
+export type PermissionRequest = Parameters<typeof member.authorize>[0];
+
+export function can(role: string, request: PermissionRequest) {
+  const roles = role.split(",");
+
+  for (const r of roles) {
+    const permission = roleMap[r.trim() as keyof typeof roleMap];
+
+    if (permission?.authorize(request).success) {
+      return true;
+    }
+  }
+
+  return false;
+}
