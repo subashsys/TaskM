@@ -2,16 +2,24 @@
 
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { Button } from "@/components/ui/button";
 
-export function SignOutButton() {
+export function SignOutButton({ className }: { className?: string }) {
   const router = useRouter();
 
   async function handleSignOut() {
     await authClient.signOut({
-      fetchOptions: { onSuccess: () => router.push("/signin") },
+      fetchOptions: {
+        onSuccess: () => {
+          router.push("/signin");
+          router.refresh();
+        },
+      },
     });
   }
 
-  return <Button variant="outline" onClick={handleSignOut}>Sign out</Button>;
+  return (
+    <button type="button" onClick={handleSignOut} className={className}>
+      Sign out
+    </button>
+  );
 }

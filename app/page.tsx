@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter, Sora } from "next/font/google";
-
-const inter = Inter({ subsets: ["latin"] });
-const sora = Sora({ subsets: ["latin"] });
+import { sora,inter } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Subashsys: a shared workspace for teams",
@@ -29,7 +26,7 @@ function btn(kind: keyof typeof styles, size = "min-h-12 px-6") {
   return `${base} ${size} ${styles[kind]}`;
 }
 
-const h2 = `${sora.className} text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl`;
+const h2 = ` text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl`;
 
 const features = [
   { title: "Common workspace", text: "One shared board per organization. Everyone posts in the same place." },
@@ -99,7 +96,7 @@ function WorkspacePreview() {
         className="rounded-2xl bg-white p-5 shadow-xl shadow-teal-950/15 sm:p-6"
       >
         <div className="flex items-center justify-between border-b border-teal-100 pb-4">
-          <span className={`${sora.className} text-lg font-bold`}>Acme Corp</span>
+          <span className={` text-lg font-bold`}>Acme Corp</span>
           <span className="text-base font-semibold text-teal-800">Board</span>
         </div>
         <ul className="divide-y divide-teal-100">
@@ -126,7 +123,7 @@ function WorkspacePreview() {
 
 export default function Home() {
   return (
-    <div className={`${inter.className} min-h-screen w-full overflow-x-hidden bg-white text-teal-950`}>
+    <div className={` min-h-screen w-full overflow-x-hidden bg-white text-teal-950`}>
       <header className="border-b border-teal-100 bg-white">
         <div className="mx-auto flex h-16 max-w-7xl items-center px-5 sm:px-8">
           <nav aria-label="Primary" className="hidden gap-8 md:flex">
@@ -157,7 +154,7 @@ export default function Home() {
         <section>
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-28">
             <div>
-              <h1 className={`${sora.className} text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl`}>
+              <h1 className={` text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl`}>
                 A shared workspace for teams, with roles you control.
               </h1>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -177,7 +174,7 @@ export default function Home() {
             <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((f) => (
                 <li key={f.title} className="border-t-2 border-emerald-400 pt-6">
-                  <h3 className={`${sora.className} text-xl font-semibold sm:text-2xl`}>{f.title}</h3>
+                  <h3 className={` text-xl font-semibold sm:text-2xl`}>{f.title}</h3>
                   <p className="mt-3 text-lg leading-7 text-teal-900">{f.text}</p>
                 </li>
               ))}
@@ -191,8 +188,8 @@ export default function Home() {
             <ol className="mt-14 grid divide-y divide-teal-800 md:grid-cols-3 md:divide-x md:divide-y-0">
               {steps.map((s) => (
                 <li key={s.title} className="py-8 first:pt-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
-                  <p className={`${sora.className} text-6xl font-bold leading-none text-emerald-400`}>{s.n}</p>
-                  <h3 className={`${sora.className} mt-6 text-2xl font-semibold`}>{s.title}</h3>
+                  <p className={` text-6xl font-bold leading-none text-emerald-400`}>{s.n}</p>
+                  <h3 className={` mt-6 text-2xl font-semibold`}>{s.title}</h3>
                   <p className="mt-3 text-lg leading-7 text-teal-50">{s.text}</p>
                 </li>
               ))}
@@ -206,7 +203,7 @@ export default function Home() {
             <div className="mt-14 overflow-hidden rounded-2xl border border-teal-200">
               <table className="w-full text-left text-base sm:text-lg">
                 <caption className="sr-only">What each role can do</caption>
-                <thead className={`${sora.className} bg-teal-50`}>
+                <thead className={` bg-teal-50`}>
                   <tr>
                     <th scope="col" className="w-[40%] p-4 font-semibold sm:p-5">Action</th>
                     <th scope="col" className="p-4 font-semibold sm:p-5">Owner</th>
@@ -240,8 +237,8 @@ export default function Home() {
                     p.featured ? "border-teal-950 bg-teal-950 text-white" : "border-teal-200 bg-white"
                   }`}
                 >
-                  <h3 className={`${sora.className} text-xl font-semibold`}>{p.name}</h3>
-                  <p className={`${sora.className} mt-6 text-5xl font-bold`}>{p.price}</p>
+                  <h3 className={` text-xl font-semibold`}>{p.name}</h3>
+                  <p className={` mt-6 text-5xl font-bold`}>{p.price}</p>
                   {p.unit && <p className="mt-2 text-base">{p.unit}</p>}
                   <ul className={`mt-8 flex-1 divide-y text-lg ${p.featured ? "divide-teal-800" : "divide-teal-100"}`}>
                     {p.items.map((item) => (

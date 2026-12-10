@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getUserOrganizations } from "@/lib/session";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
-import Link from "next/link";
+import { sora } from "@/lib/fonts";
+import { OrgTabs } from "@/components/org-tabs";
 
 export default async function OrgLayout({
   children,
@@ -18,13 +18,13 @@ export default async function OrgLayout({
 
   return (
     <div>
-      <header className="flex items-center justify-between border-b p-4">
-        <span className="font-semibold">{org.name}</span>
-        <Link href="/dashboard" className="text-sm underline">Dashboard</Link>
-        <SignOutButton />
-        <Link href={`/${org.slug}/members`}>Members</Link>.
-      </header>
-      <main className="p-6">{children}</main>
+      <div className="border-b border-teal-100 px-5 pt-8 sm:px-8">
+        <h1 className={`${sora.className} text-2xl font-bold tracking-tight sm:text-3xl`}>
+          {org.name}
+        </h1>
+        <OrgTabs slug={org.slug} />
+      </div>
+      <div className="px-5 py-8 sm:px-8">{children}</div>
     </div>
   );
 }

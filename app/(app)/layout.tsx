@@ -1,12 +1,19 @@
-import { getSession } from "@/lib/session";
 import { redirect } from "next/navigation";
+import { getSession, getUserOrganizations } from "@/lib/session";
+import { AppShell } from "@/components/app-shell";
 
-export default async function Applayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   if (!session) redirect("/signin");
-  return <>{children}</>;
+
+  const orgs = await getUserOrganizations();
+
+  return (
+    <AppShell
+      userName={session.user.name}
+      orgs={orgs.map((o) => ({ id: o.id, name: o.name, slug: o.slug }))}
+    >
+      {children}
+    </AppShell>
+  );
 }
